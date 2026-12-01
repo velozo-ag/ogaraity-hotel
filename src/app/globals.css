@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+:root {
+  --background: #F9F8F4;
+  --surface: #F1EFE8;
+  --obsidian: #121310;
+  --foreground: #141512;
+  --muted: #55564E;
+  --border: #E2E0D6;
+  --brand-accent: #7D7105;
+  --brand-accent-hover: #5E5503;
+  --brand-accent-soft: #F5F3DC;
+  --brand-gold: #B0A008;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ease-editorial {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes og-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes og-stagger-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes og-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes og-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes og-route-bar {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.og-page-enter {
+  animation: og-page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.og-enter-1 {
+  animation: og-stagger-up 520ms cubic-bezier(0.16, 1, 0.3, 1) 30ms both;
+}
+
+.og-enter-2 {
+  animation: og-stagger-up 560ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.og-enter-3 {
+  animation: og-stagger-up 580ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+
+.og-enter-4 {
+  animation: og-stagger-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+}
+
+.og-enter-5 {
+  animation: og-card-in 620ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.og-swap-in {
+  animation: og-card-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.og-modal-in {
+  animation: og-modal-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.og-route-bar {
+  transform-origin: left center;
+  animation: og-route-bar 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.og-card-lift {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.og-card-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 20px 44px rgba(20, 21, 18, 0.09);
+}
+
+.og-arrow-glide {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .og-arrow-glide,
+a:hover > .og-arrow-glide,
+button:hover > .og-arrow-glide {
+  transform: translate3d(2px, -2px, 0);
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(18, 19, 16, 0.12) !important;
+  border: 1px solid #E2E0D6 !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(249, 248, 244, 0.92) !important;
+}
+
+.maplibregl-cooperative-gesture-screen {
+  background: rgba(18, 19, 16, 0.68) !important;
+  color: #F9F8F4 !important;
+  font-family: var(--font-jakarta), sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  padding: 16px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item,
+  .og-page-enter,
+  .og-enter-1,
+  .og-enter-2,
+  .og-enter-3,
+  .og-enter-4,
+  .og-enter-5,
+  .og-swap-in,
+  .og-modal-in,
+  .og-route-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
