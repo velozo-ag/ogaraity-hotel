@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { SITE_CONFIG } from "@/data/apartments";
+import { Analytics } from "@vercel/analytics/next";
 
 const jakarta = localFont({
   src: "./fonts/PlusJakartaSans-Variable.woff2",
@@ -108,6 +109,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
